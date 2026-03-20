@@ -38,10 +38,16 @@
 - Item effects are server-authoritative — client sends intent, server validates and broadcasts result
 - All network messages use Colyseus schema (binary), never raw JSON over WebSocket
 
+## Pixel Art Generation Strategy
+- **PixelLab API** for character sprites (16x24 animations) and tilesets (16x16) — generates true pixel art with style consistency
+- **Wave Function Collapse** (npm: `wavefunctioncollapse`) for procedural tilemap layout from generated tilesets
+- **Perlin noise / cellular automata** for terrain generation (already in shared PRNG)
+- Create 3-5 reference sprites first, then use PixelLab to generate consistent variants
+- See docs/TECH-RESEARCH.md for full research on pixel art generation approaches
+
 ## Anti-Patterns (F.5) — NEVER DO THESE
 - **No Phaser 3 APIs** — use Phaser 4 v4 APIs only. Camera, filters, and some game objects differ.
 - **No localStorage** — all persistence goes through server → PostgreSQL. localStorage breaks cross-device play.
-- **No AI-generated pixel art** — use placeholder rectangles/shapes until real art is commissioned.
 - **No JSON over WebSocket** — use Colyseus binary schema sync only. JSON is 3-5x larger.
 
 ## File Naming

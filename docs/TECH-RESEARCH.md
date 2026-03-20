@@ -96,3 +96,45 @@ export function mulberry32(seed: number): () => number {
   };
 }
 ```
+
+---
+
+## Pixel Art Generation
+
+### PixelLab API (Primary — Character Sprites & Tilesets)
+- Purpose-built for indie game devs — generates true pixel art (not "pixel art style")
+- Text-prompt generation: describe what you want, get pixel art back
+- Character sprites in 4/8 directional views with animations (walk, run, jump, attack)
+- Tileset generation with style consistency via reference images
+- Exports: Wang tileset, dual-grid, 3x3 tileset formats
+- Integration: REST API, MCP Server (github.com/pixellab-code/pixellab-mcp), Aseprite plugin
+- Website: pixellab.ai/pixellab-api
+
+### Wave Function Collapse (Tilemap Layout)
+- npm: `wavefunctioncollapse` (JS port of github.com/mxgmn/WaveFunctionCollapse)
+- Generates tile layouts from constraint rules — tiles must have compatible neighbors
+- Feed it a tileset + adjacency rules, get infinite valid map variations
+- Integrates with shared package for deterministic seeded generation
+
+### Procedural Sprite Generators (Simple/Backup)
+- `pixel-sprite-generator-nodejs` — generates 2D creatures from masks, mirroring, randomization
+- `pixel-art-gen` — generates from pattern strings
+- Viable for: item pickups, particles, minor decorations. Too basic for main character/tileset art.
+
+### Stable Diffusion + Pixel Art LoRAs (Style References)
+- Models: `nerijs/pixel-art-xl`, `artificialguybr/pixelartredmond-1-5v` on Hugging Face
+- API: StableDiffusionAPI.com, Hyperbolic.xyz
+- Generates "pixel art style" — useful for concept art / style references, not production sprites
+- Not true pixel-perfect output — needs manual cleanup
+
+### Three.js Assessment
+- Not applicable — PixelDash is 2D (Phaser 4), not 3D
+- Three.js pixel art techniques (low-res render targets, vertex snapping, pixelation shaders) solve a different problem: making 3D scenes look like pixel art
+- Phaser 4's renderer handles pixel-perfect 2D rendering natively
+
+### Recommended Pipeline
+1. Create 3-5 reference sprites manually or commission them
+2. Feed references to PixelLab API for consistent generation of all character animation states (14 states per PRD §13.2)
+3. Generate tileset base via PixelLab, then use WFC for procedural map layout
+4. Use mulberry32 PRNG to seed WFC for deterministic client/server match
+5. Export all assets as sprite sheets, load via Phaser 4's standard asset pipeline
