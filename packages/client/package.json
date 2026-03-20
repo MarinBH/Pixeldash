@@ -1,0 +1,21 @@
+{
+  "name": "@pixeldash/client",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "phaser": "4.0.0-rc.6",
+    "colyseus.js": "0.16.22",
+    "@pixeldash/shared": "*"
+  },
+  "devDependencies": {
+    "vite": "8.0.0",
+    "typescript": "5.9.3"
+  }
+}

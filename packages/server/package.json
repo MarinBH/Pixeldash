@@ -1,0 +1,23 @@
+{
+  "name": "@pixeldash/server",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx tsx --watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "colyseus": "0.17.8",
+    "@colyseus/ws-transport": "0.17.9",
+    "@colyseus/core": "^0.17.35",
+    "@pixeldash/shared": "*"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "tsx": "^4.19.0",
+    "@types/node": "^22.0.0"
+  }
+}
